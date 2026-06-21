@@ -11,4 +11,6 @@ class MISSIONDEBRIEF_API AMissionDebriefGameMode : public AGameModeBase
 
 public:
 	AMissionDebriefGameMode();
+
+	virtual void BeginPlay() override;
 };
