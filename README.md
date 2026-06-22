@@ -11,6 +11,8 @@ Mission Debrief Pipeline is a UE 5.8 C++ gameplay systems demo focused on after-
 
 [![Mission Debrief Pipeline gameplay demo](Media/GitHub/MissionDebriefDemoPreview.gif)](Media/GitHub/MissionDebriefDemo.mp4)
 
+[Download the Windows demo build](https://github.com/Zoruahful/MissionDebrief/releases/tag/v1.0.0-demo)
+
 | IMPORT LOG | TRACE TIMELINE |
 | --- | --- |
 | ![Import mission event log](Media/GitHub/Screenshots/01_import_log.png) | ![Trace mission event timeline](Media/GitHub/Screenshots/02_trace_timeline.png) |
