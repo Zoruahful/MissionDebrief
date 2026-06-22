@@ -24,37 +24,41 @@ void AMissionDebriefHUD::DrawHUD()
 		return;
 	}
 
-	const float Pad = 28.0f;
-	const float LeftW = 430.0f;
+	const float Pad = 24.0f;
+	const float LeftW = 390.0f;
 	const float RightW = 460.0f;
-	const float BottomH = 190.0f;
+	const float BottomH = 138.0f;
 	const float W = Canvas->SizeX;
 	const float H = Canvas->SizeY;
 
-	DrawPanel(Pad, Pad, LeftW, 238.0f, PanelFill, PanelStroke);
-	DrawLabel(TEXT("DEBRIEF REVIEW"), Pad + 18.0f, Pad + 16.0f, PanelStroke, 1.1f);
-	DrawLabel(FString::Printf(TEXT("Phase: %s"), *ReviewActor->GetReviewPhase()), Pad + 18.0f, Pad + 58.0f, TextPrimary);
-	DrawWrappedLabel(FString::Printf(TEXT("Focus: %s"), *ReviewActor->GetReviewFocus()), Pad + 18.0f, Pad + 91.0f, LeftW - 36.0f, TextPrimary);
-	DrawLabel(FString::Printf(TEXT("Events visible: %d / %d"), ReviewActor->GetVisibleEventCount(), ReviewActor->GetTotalEventCount()), Pad + 18.0f, Pad + 145.0f, TextPrimary);
-	DrawLabel(FString::Printf(TEXT("Objectives complete: %d"), ReviewActor->GetCompletedObjectiveCount()), Pad + 18.0f, Pad + 174.0f, TextMuted);
-	DrawWrappedLabel(ReviewActor->GetOperatorPrompt(), Pad + 18.0f, Pad + 205.0f, LeftW - 36.0f, AccentYellow, 0.92f);
+	DrawPanel(Pad, Pad, LeftW, 188.0f, PanelFill, PanelStroke);
+	DrawLabel(TEXT("CURRENT TASK"), Pad + 18.0f, Pad + 16.0f, PanelStroke, 1.08f);
+	DrawLabel(FString::Printf(TEXT("Marker: %s"), *ReviewActor->GetActiveStationName()), Pad + 18.0f, Pad + 56.0f, TextPrimary);
+	DrawWrappedLabel(ReviewActor->GetOperatorPrompt(), Pad + 18.0f, Pad + 88.0f, LeftW - 36.0f, ReviewActor->IsOperatorAtStation() ? FLinearColor(0.20f, 0.95f, 0.46f, 1.0f) : AccentYellow, 0.95f);
+	DrawLabel(FString::Printf(TEXT("Debrief progress: %d / 4"), ReviewActor->GetReviewProgressStep()), Pad + 18.0f, Pad + 144.0f, TextMuted);
 
-	DrawPanel(W - RightW - Pad, Pad, RightW, 238.0f, PanelFill, PanelStroke);
-	DrawLabel(TEXT("REPORT SUMMARY"), W - RightW - Pad + 18.0f, Pad + 16.0f, PanelStroke, 1.1f);
-	DrawLabel(FString::Printf(TEXT("Warnings: %d"), ReviewActor->GetWarningCount()), W - RightW - Pad + 18.0f, Pad + 58.0f, ReviewActor->GetWarningCount() > 0 ? AccentYellow : TextMuted);
-	DrawWrappedLabel(ReviewActor->GetReportSummary(), W - RightW - Pad + 18.0f, Pad + 94.0f, RightW - 36.0f, TextPrimary);
+	DrawPanel(W - RightW - Pad, Pad, RightW, 218.0f, PanelFill, PanelStroke);
+	DrawLabel(TEXT("DEBRIEF CARD"), W - RightW - Pad + 18.0f, Pad + 16.0f, PanelStroke, 1.08f);
+	DrawLabel(FString::Printf(TEXT("Phase: %s"), *ReviewActor->GetReviewPhase()), W - RightW - Pad + 18.0f, Pad + 56.0f, TextPrimary);
+	DrawLabel(FString::Printf(TEXT("Events: %d / %d"), ReviewActor->GetVisibleEventCount(), ReviewActor->GetTotalEventCount()), W - RightW - Pad + 18.0f, Pad + 86.0f, TextMuted);
+	DrawLabel(FString::Printf(TEXT("Warnings: %d"), ReviewActor->GetWarningCount()), W - RightW - Pad + 18.0f, Pad + 116.0f, ReviewActor->GetWarningCount() > 0 ? AccentYellow : TextMuted);
 	if (ReviewActor->IsReportReady())
 	{
-		DrawWrappedLabel(TEXT("DEBRIEF READY"), W - RightW - Pad + 18.0f, Pad + 190.0f, RightW - 36.0f, FLinearColor(0.20f, 0.95f, 0.46f, 1.0f), 0.92f);
+		DrawWrappedLabel(TEXT("Debrief Report Ready"), W - RightW - Pad + 18.0f, Pad + 146.0f, RightW - 36.0f, FLinearColor(0.20f, 0.95f, 0.46f, 1.0f), 0.92f);
+		DrawWrappedLabel(ReviewActor->GetReportSummary(), W - RightW - Pad + 18.0f, Pad + 174.0f, RightW - 36.0f, TextPrimary, 0.78f);
+	}
+	else
+	{
+		DrawWrappedLabel(TEXT("Report pending"), W - RightW - Pad + 18.0f, Pad + 146.0f, RightW - 36.0f, TextMuted, 0.92f);
 	}
 
 	DrawPanel(Pad, H - BottomH - Pad, W - (Pad * 2.0f), BottomH, PanelFill, PanelStroke);
-	DrawLabel(TEXT("EVENT LOG"), Pad + 18.0f, H - BottomH - Pad + 16.0f, PanelStroke, 1.05f);
+	DrawLabel(TEXT("REVIEW LOG"), Pad + 18.0f, H - BottomH - Pad + 14.0f, PanelStroke, 1.02f);
 
 	const TArray<FDebriefFeedEvent>& Events = ReviewActor->GetFeedEvents();
 	for (int32 Index = 0; Index < Events.Num(); ++Index)
 	{
-		DrawWrappedLabel(Events[Index].Message, Pad + 18.0f, H - BottomH - Pad + 49.0f + (Index * 22.0f), W - (Pad * 2.0f) - 36.0f, Events[Index].Color, 0.88f);
+		DrawWrappedLabel(Events[Index].Message, Pad + 18.0f, H - BottomH - Pad + 43.0f + (Index * 19.0f), W - (Pad * 2.0f) - 36.0f, Events[Index].Color, 0.82f);
 	}
 }
 

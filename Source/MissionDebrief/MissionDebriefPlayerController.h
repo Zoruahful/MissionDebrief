@@ -11,6 +11,7 @@ class MISSIONDEBRIEF_API AMissionDebriefPlayerController : public APlayerControl
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void PlayerTick(float DeltaTime) override;
 	virtual void SetupInputComponent() override;
 
 private:

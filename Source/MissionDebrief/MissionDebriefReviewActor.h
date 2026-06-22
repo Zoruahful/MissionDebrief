@@ -11,6 +11,8 @@ class UStaticMesh;
 class UStaticMeshComponent;
 class UTextRenderComponent;
 class UMissionScenarioInstance;
+class AMissionDebriefObjectiveStation;
+class AMissionDebriefPipelineBoard;
 
 USTRUCT()
 struct FDebriefFeedEvent
@@ -38,16 +40,20 @@ public:
 
 	void AdvanceReview();
 	void ResetReview();
+	void SetOperatorLocation(const FVector& Location);
 
 	FString GetReviewPhase() const { return ReviewPhase; }
 	FString GetReviewFocus() const { return ReviewFocus; }
 	FString GetReportSummary() const { return ReportSummary; }
 	FString GetOperatorPrompt() const { return OperatorPrompt; }
+	FString GetActiveStationName() const;
+	int32 GetReviewProgressStep() const;
 	int32 GetVisibleEventCount() const { return VisibleEventCount; }
 	int32 GetTotalEventCount() const { return RuntimeEvents.Num(); }
 	int32 GetCompletedObjectiveCount() const { return CompletedObjectiveCount; }
 	int32 GetWarningCount() const { return WarningCount; }
 	bool IsReportReady() const { return bReportReady; }
+	bool IsOperatorAtStation() const { return bOperatorAtStation; }
 	const TArray<FDebriefFeedEvent>& GetFeedEvents() const { return FeedEvents; }
 
 private:
@@ -57,13 +63,19 @@ private:
 	UPROPERTY()
 	TObjectPtr<UMissionScenarioInstance> ScenarioInstance;
 
-	UPROPERTY()
+	UPROPERTY(Transient)
 	TArray<TObjectPtr<UActorComponent>> GeneratedComponents;
 
-	UPROPERTY()
+	UPROPERTY(Transient)
 	TArray<TObjectPtr<UStaticMeshComponent>> TimelineNodes;
 
-	UPROPERTY()
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<AMissionDebriefObjectiveStation>> ObjectiveStations;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AMissionDebriefPipelineBoard> PipelineBoard;
+
+	UPROPERTY(Transient)
 	TArray<TObjectPtr<UTextRenderComponent>> WorldLabels;
 
 	UPROPERTY()
@@ -82,6 +94,9 @@ private:
 	int32 CompletedObjectiveCount = 0;
 	int32 WarningCount = 0;
 	bool bReportReady = false;
+	bool bOperatorAtStation = false;
+	float AnimationTime = 0.0f;
+	FVector OperatorLocation = FVector::ZeroVector;
 
 	void InitializeScenarioLog();
 	void BuildOutdoorReviewDeck();
@@ -90,10 +105,16 @@ private:
 	void AddFeedEvent(const FString& Message, const FLinearColor& Color);
 	void RefreshPrompt();
 	void RefreshTimelineNodes();
+	void RefreshInteractiveObjects();
+	void ApplyEditorPreviewState();
+	int32 GetActiveStationIndex() const;
+	FVector GetActiveStationLocation() const;
 	void UpdateLabelFacing();
+	void AnimateReviewObjects(float DeltaSeconds);
 
 	void SpawnCube(const FVector& Location, const FVector& Scale, const FLinearColor& Color, const FString& Name, bool bBlock = true);
 	UStaticMeshComponent* SpawnTimelineNode(const FVector& Location, const FString& Label, int32 Index);
+	AMissionDebriefObjectiveStation* SpawnObjectiveStation(const FVector& Location, const FString& Label, const FString& ActionLabel, int32 Index);
 	void SpawnLabel(const FString& Text, const FVector& Location, float WorldSize, const FLinearColor& Color);
 	UMaterialInterface* CreateMaterial(const FLinearColor& Color, const FString& Name);
 	UStaticMesh* LoadBasicMesh(const TCHAR* Path) const;

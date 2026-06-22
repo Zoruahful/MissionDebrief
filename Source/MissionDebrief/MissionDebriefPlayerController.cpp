@@ -18,6 +18,23 @@ void AMissionDebriefPlayerController::BeginPlay()
 	}
 }
 
+void AMissionDebriefPlayerController::PlayerTick(float DeltaTime)
+{
+	Super::PlayerTick(DeltaTime);
+
+	APawn* ControlledPawn = GetPawn();
+	if (!ControlledPawn)
+	{
+		return;
+	}
+
+	for (TActorIterator<AMissionDebriefReviewActor> It(GetWorld()); It; ++It)
+	{
+		It->SetOperatorLocation(ControlledPawn->GetActorLocation());
+		return;
+	}
+}
+
 void AMissionDebriefPlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
@@ -30,6 +47,11 @@ void AMissionDebriefPlayerController::AdvanceDebrief()
 {
 	for (TActorIterator<AMissionDebriefReviewActor> It(GetWorld()); It; ++It)
 	{
+		if (APawn* ControlledPawn = GetPawn())
+		{
+			It->SetOperatorLocation(ControlledPawn->GetActorLocation());
+		}
+
 		It->AdvanceReview();
 		return;
 	}

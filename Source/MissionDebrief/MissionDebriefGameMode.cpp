@@ -4,6 +4,7 @@
 #include "MissionDebriefPawn.h"
 #include "MissionDebriefReviewActor.h"
 #include "MissionDebriefPlayerController.h"
+#include "EngineUtils.h"
 
 AMissionDebriefGameMode::AMissionDebriefGameMode()
 {
@@ -16,8 +17,15 @@ void AMissionDebriefGameMode::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (GetWorld())
+	if (!GetWorld())
 	{
-		GetWorld()->SpawnActor<AMissionDebriefReviewActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+		return;
 	}
+
+	for (TActorIterator<AMissionDebriefReviewActor> It(GetWorld()); It; ++It)
+	{
+		return;
+	}
+
+	GetWorld()->SpawnActor<AMissionDebriefReviewActor>(FVector::ZeroVector, FRotator::ZeroRotator);
 }

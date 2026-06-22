@@ -6,11 +6,11 @@
 
 AMissionDebriefPawn::AMissionDebriefPawn()
 {
-	GetCapsuleComponent()->InitCapsuleSize(22.0f, 114.0f);
+	GetCapsuleComponent()->InitCapsuleSize(16.5f, 86.0f);
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("DebriefCamera"));
 	Camera->SetupAttachment(GetCapsuleComponent());
-	Camera->SetRelativeLocation(FVector(0.0f, 0.0f, 99.0f));
+	Camera->SetRelativeLocation(FVector(0.0f, 0.0f, 74.0f));
 	Camera->bUsePawnControlRotation = true;
 
 	bUseControllerRotationYaw = true;
@@ -27,7 +27,7 @@ void AMissionDebriefPawn::BeginPlay()
 {
 	Super::BeginPlay();
 
-	SetActorLocation(FVector(-360.0f, -330.0f, 122.0f), false, nullptr, ETeleportType::TeleportPhysics);
+	SetActorLocation(FVector(-540.0f, -430.0f, 94.0f), false, nullptr, ETeleportType::TeleportPhysics);
 	SetActorRotation(FRotator(0.0f, 38.0f, 0.0f));
 
 	if (UCharacterMovementComponent* Movement = GetCharacterMovement())
